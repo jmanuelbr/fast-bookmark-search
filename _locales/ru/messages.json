@@ -12,7 +12,28 @@
   "errorLoadingBookmarks": { "message": "Ошибка загрузки закладок", "description": "Ошибка загрузки" },
   "optionsTitle": { "message": "Настройки", "description": "Заголовок опций" },
   "optionsSubtitle": { "message": "Быстрый поиск закладок", "description": "Подзаголовок" },
-  "historySection": { "message": "История кликов", "description": "Раздел истории" },
+  "themeSection": {
+    "message": "Тема",
+    "description": "Theme section title"
+  },
+  "themeDescription": {
+    "message": "Выберите предпочитаемую тему. Авто использует настройки системы.",
+    "description": "Theme section description"
+  },
+  "themeAuto": {
+    "message": "Авто (Система)",
+    "description": "Auto theme option"
+  },
+  "themeLight": {
+    "message": "Светлая",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "Тёмная",
+    "description": "Dark theme option"
+  },
+  
+    "historySection": { "message": "История кликов", "description": "Раздел истории" },
   "historyDescription": { "message": "Сохраняйте последние 15 посещенных закладок для быстрого доступа. При включении вы увидите свои последние закладки при открытии расширения.", "description": "Описание истории" },
   "historyNote": { "message": "Примечание:", "description": "Метка примечания" },
   "historyNoteText": { "message": "Отключение этой опции не удалит существующую историю, это только прекратит ее отображение и добавление новых элементов.", "description": "Текст примечания" },

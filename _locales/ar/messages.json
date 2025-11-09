@@ -12,7 +12,28 @@
   "errorLoadingBookmarks": { "message": "خطأ في تحميل الإشارات المرجعية", "description": "خطأ التحميل" },
   "optionsTitle": { "message": "الإعدادات", "description": "عنوان الخيارات" },
   "optionsSubtitle": { "message": "البحث السريع في الإشارات المرجعية", "description": "عنوان فرعي" },
-  "historySection": { "message": "سجل النقرات", "description": "قسم السجل" },
+  "themeSection": {
+    "message": "السمة",
+    "description": "Theme section title"
+  },
+  "themeDescription": {
+    "message": "اختر السمة المفضلة لديك. تستخدم التلقائي تفضيلات نظامك.",
+    "description": "Theme section description"
+  },
+  "themeAuto": {
+    "message": "تلقائي (النظام)",
+    "description": "Auto theme option"
+  },
+  "themeLight": {
+    "message": "فاتح",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "داكن",
+    "description": "Dark theme option"
+  },
+  
+    "historySection": { "message": "سجل النقرات", "description": "قسم السجل" },
   "historyDescription": { "message": "احفظ آخر 15 إشارة مرجعية قمت بزيارتها للوصول السريع. عند التمكين، سترى إشاراتك المرجعية الأخيرة عند فتح الامتداد.", "description": "وصف السجل" },
   "historyNote": { "message": "ملاحظة:", "description": "تسمية الملاحظة" },
   "historyNoteText": { "message": "تعطيل هذا الخيار لن يحذف السجل الموجود، سيتوقف فقط عن عرضه وإضافة عناصر جديدة.", "description": "نص الملاحظة" },

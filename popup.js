@@ -1,7 +1,18 @@
 // ============================================
+// VERSIÓN Y DEBUG
+// ============================================
+console.log('🚀 POPUP.JS CARGADO - Versión: 1.5.1-FIXED - ' + new Date().toISOString());
+console.log('✅ Protecciones isDOMReady: ACTIVAS');
+
+// ============================================
 // I18N - Internacionalización Dinámica
 // ============================================
 // Usa el sistema i18n-dynamic.js para traducciones dinámicas sin recargar
+
+// ============================================
+// Estado de inicialización del DOM
+// ============================================
+let isDOMReady = false;
 
 // ============================================
 // Sistema de búsqueda ultra-rápida con indexación
@@ -371,10 +382,13 @@ async function loadBookmarks() {
     return;
   }
   
+  // Verificar que el DOM esté listo (para acceder a indicadores visuales)
+  const domReady = isDOMReady;
+  
   isLoading = true;
   isIndexReady = false;
   
-  const loadingIndicator = document.getElementById('loadingIndicator');
+  const loadingIndicator = domReady ? document.getElementById('loadingIndicator') : null;
   if (loadingIndicator) {
     loadingIndicator.classList.remove('hidden');
   }
@@ -385,14 +399,16 @@ async function loadBookmarks() {
     searchEngine.buildIndex(allBookmarks);
     isIndexReady = true;
     
-    const totalBookmarksEl = document.getElementById('totalBookmarks');
+    const totalBookmarksEl = domReady ? document.getElementById('totalBookmarks') : null;
     if (totalBookmarksEl) {
       totalBookmarksEl.textContent = `${allBookmarks.length} ${i18n('totalBookmarks')}`;
     }
     console.log(`Cargados ${allBookmarks.length} bookmarks`);
   } catch (error) {
     console.error('Error cargando bookmarks:', error);
-    showError(i18n('errorLoadingBookmarks'));
+    if (domReady) {
+      showError(i18n('errorLoadingBookmarks'));
+    }
   } finally {
     isLoading = false;
     if (loadingIndicator) {
@@ -403,6 +419,12 @@ async function loadBookmarks() {
 
 // Mostrar resultados o historial
 function displayResults(results, query) {
+  // Verificar que el DOM esté listo
+  if (!isDOMReady) {
+    console.warn('⚠️ displayResults llamado antes de que DOM esté listo, ignorando');
+    return;
+  }
+  
   const resultsList = document.getElementById('resultsList');
   const noResults = document.getElementById('noResults');
   const resultCount = document.getElementById('resultCount');
@@ -511,6 +533,12 @@ function displayResults(results, query) {
 
 // 📊 Mostrar historial de clics
 function displayHistory() {
+  // Verificar que el DOM esté listo
+  if (!isDOMReady) {
+    console.warn('⚠️ displayHistory llamado antes de que DOM esté listo, ignorando');
+    return;
+  }
+  
   const resultsList = document.getElementById('resultsList');
   const noResults = document.getElementById('noResults');
   const resultCount = document.getElementById('resultCount');
@@ -630,6 +658,13 @@ function updateSelection(items) {
 }
 
 function showError(message) {
+  // Verificar que el DOM esté listo
+  if (!isDOMReady) {
+    console.warn('⚠️ showError llamado antes de que DOM esté listo, mostrando en consola');
+    console.error('Error:', message);
+    return;
+  }
+  
   const resultsList = document.getElementById('resultsList');
   const noResults = document.getElementById('noResults');
   
@@ -656,6 +691,9 @@ function showError(message) {
 
 // Event listeners
 document.addEventListener('DOMContentLoaded', async () => {
+  // 🎨 Inicializar sistema de temas
+  await themeManager.initialize();
+  
   // 🌍 Inicializar sistema de traducciones dinámicas
   await dynamicI18n.initialize();
   dynamicI18n.applyToDOM();
@@ -677,6 +715,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   
   console.log('✅ Todos los elementos del DOM verificados correctamente');
+  
+  // Marcar que el DOM está listo ANTES de cargar datos
+  isDOMReady = true;
+  console.log('✅ DOM completamente inicializado');
   
   // Cargar configuración, bookmarks e historial al iniciar
   await Promise.all([
@@ -725,6 +767,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 let reloadTimeout = null;
 
 function scheduleReload() {
+  // Solo proceder si el DOM está listo
+  if (!isDOMReady) {
+    console.log('⏸️ DOM no está listo, ignorando cambio de bookmarks');
+    return;
+  }
+  
   // Cancelar reload anterior si existe
   if (reloadTimeout) {
     clearTimeout(reloadTimeout);
@@ -756,6 +804,13 @@ chrome.storage.onChanged.addListener((changes, namespace) => {
 // 🌍 Escuchar cambios de idioma desde la página de opciones
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === 'languageChanged') {
+    // Solo proceder si el DOM está listo
+    if (!isDOMReady) {
+      console.log('⏸️ DOM no está listo, ignorando cambio de idioma');
+      sendResponse({ success: false, reason: 'DOM not ready' });
+      return true;
+    }
+    
     console.log(`🔄 Aplicando cambio de idioma a: ${message.language}`);
     dynamicI18n.setLanguage(message.language).then(() => {
       dynamicI18n.applyToDOM();
@@ -774,6 +829,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     });
     sendResponse({ success: true });
   }
+  
+  // 🎨 Escuchar cambios de tema desde la página de opciones
+  if (message.type === 'themeChanged') {
+    console.log(`🔄 Aplicando cambio de tema a: ${message.theme}`);
+    themeManager.applyTheme(message.theme);
+    sendResponse({ success: true });
+  }
+  
   return true; // Mantener el canal abierto para respuesta asíncrona
 });
 

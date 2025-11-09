@@ -191,6 +191,33 @@ clearHistoryBtn.addEventListener('click', () => {
 setInterval(loadStats, 5000);
 
 // ============================================
+// SELECTOR DE TEMA
+// ============================================
+
+const themeSelect = document.getElementById('themeSelect');
+
+// Cargar tema seleccionado
+async function loadThemeSelection() {
+  const theme = await themeManager.getPreferredTheme();
+  themeSelect.value = theme;
+}
+
+// Event listener para cambio de tema (dinámico, sin recargar)
+themeSelect.addEventListener('change', async (e) => {
+  const newTheme = e.target.value;
+  
+  console.log(`🎨 Cambiando tema a: ${newTheme}`);
+  
+  // Cambiar tema dinámicamente
+  await themeManager.changeTheme(newTheme);
+  
+  // Mostrar mensaje de éxito
+  showStatus(dynamicI18n.getMessage('settingsSaved'), 'success');
+  
+  console.log(`✅ Tema cambiado a: ${newTheme}`);
+});
+
+// ============================================
 // SELECTOR DE IDIOMA
 // ============================================
 
@@ -228,10 +255,14 @@ languageSelect.addEventListener('change', async (e) => {
 document.addEventListener('DOMContentLoaded', async () => {
   console.log('🚀 Página de opciones iniciada');
   
+  // 🎨 Inicializar sistema de temas
+  await themeManager.initialize();
+  
   // 🌍 Inicializar sistema de traducciones dinámicas
   await dynamicI18n.initialize();
   dynamicI18n.applyToDOM();
   
+  await loadThemeSelection();
   await loadLanguageSelection();
   await loadSettings();
   await loadStats();

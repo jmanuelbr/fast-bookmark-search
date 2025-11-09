@@ -46,6 +46,25 @@
         </div>
       </section>
 
+      <!-- Sección de Tema -->
+      <section class="settings-section">
+        <div class="setting-item">
+          <div class="setting-info">
+            <h2>🎨 <span data-i18n="themeSection">Theme</span></h2>
+            <p class="description" data-i18n="themeDescription">
+              Choose your preferred theme. Auto uses your system preference.
+            </p>
+          </div>
+          <div class="setting-control">
+            <select id="themeSelect" class="theme-select">
+              <option value="auto" data-i18n="themeAuto">Auto (System)</option>
+              <option value="light" data-i18n="themeLight">Light</option>
+              <option value="dark" data-i18n="themeDark">Dark</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
       <!-- Sección de Historial -->
       <section class="settings-section">
         <div class="setting-item">
@@ -110,11 +129,12 @@
         <span id="statusText" data-i18n="settingsSavedAuto">Settings saved automatically</span>
       </div>
       <div class="version">
-        <span data-i18n="version">Version</span> 1.4.1
+        <span data-i18n="version">Version</span> 1.5.1
       </div>
     </footer>
   </div>
 
+  <script src="theme.js"></script>
   <script src="i18n-dynamic.js"></script>
   <script src="options.js"></script>
 </body>

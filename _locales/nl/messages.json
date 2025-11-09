@@ -12,7 +12,28 @@
   "errorLoadingBookmarks": { "message": "Fout bij het laden van bladwijzers", "description": "Laadfout" },
   "optionsTitle": { "message": "Instellingen", "description": "Opties titel" },
   "optionsSubtitle": { "message": "Snel Bladwijzers Zoeken", "description": "Ondertitel" },
-  "historySection": { "message": "Klikgeschiedenis", "description": "Geschiedenis sectie" },
+  "themeSection": {
+    "message": "Thema",
+    "description": "Theme section title"
+  },
+  "themeDescription": {
+    "message": "Kies uw voorkeursthema. Auto gebruikt uw systeemvoorkeuren.",
+    "description": "Theme section description"
+  },
+  "themeAuto": {
+    "message": "Auto (Systeem)",
+    "description": "Auto theme option"
+  },
+  "themeLight": {
+    "message": "Licht",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "Donker",
+    "description": "Dark theme option"
+  },
+  
+    "historySection": { "message": "Klikgeschiedenis", "description": "Geschiedenis sectie" },
   "historyDescription": { "message": "Bewaar de laatste 15 bladwijzers die u hebt bezocht voor snelle toegang. Wanneer ingeschakeld, ziet u uw meest recente bladwijzers bij het openen van de extensie.", "description": "Geschiedenis beschrijving" },
   "historyNote": { "message": "Let op:", "description": "Notitie label" },
   "historyNoteText": { "message": "Het uitschakelen van deze optie verwijdert de bestaande geschiedenis niet, het stopt alleen met het weergeven en toevoegen van nieuwe items.", "description": "Notitie tekst" },

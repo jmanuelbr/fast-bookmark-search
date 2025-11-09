@@ -12,7 +12,28 @@
   "errorLoadingBookmarks": { "message": "Errore nel caricamento dei segnalibri", "description": "Errore caricamento" },
   "optionsTitle": { "message": "Impostazioni", "description": "Titolo opzioni" },
   "optionsSubtitle": { "message": "Ricerca Rapida Segnalibri", "description": "Sottotitolo" },
-  "historySection": { "message": "Cronologia Clic", "description": "Sezione cronologia" },
+  "themeSection": {
+    "message": "Tema",
+    "description": "Theme section title"
+  },
+  "themeDescription": {
+    "message": "Scegli il tuo tema preferito. Auto usa la preferenza del sistema.",
+    "description": "Theme section description"
+  },
+  "themeAuto": {
+    "message": "Auto (Sistema)",
+    "description": "Auto theme option"
+  },
+  "themeLight": {
+    "message": "Chiaro",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "Scuro",
+    "description": "Dark theme option"
+  },
+  
+    "historySection": { "message": "Cronologia Clic", "description": "Sezione cronologia" },
   "historyDescription": { "message": "Salva gli ultimi 15 segnalibri visitati per un accesso rapido. Quando attivato, vedrai i tuoi segnalibri più recenti all'apertura dell'estensione.", "description": "Descrizione cronologia" },
   "historyNote": { "message": "Nota:", "description": "Etichetta nota" },
   "historyNoteText": { "message": "Disabilitare questa opzione non eliminerà la cronologia esistente, smetterà solo di visualizzarla e aggiungere nuovi elementi.", "description": "Testo nota" },

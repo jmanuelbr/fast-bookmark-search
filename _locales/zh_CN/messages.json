@@ -54,7 +54,28 @@
     "description": "选项页面副标题"
   },
   
-  "historySection": {
+  "themeSection": {
+    "message": "主题",
+    "description": "Theme section title"
+  },
+  "themeDescription": {
+    "message": "选择您喜欢的主题。自动使用系统偏好设置。",
+    "description": "Theme section description"
+  },
+  "themeAuto": {
+    "message": "自动（系统）",
+    "description": "Auto theme option"
+  },
+  "themeLight": {
+    "message": "浅色",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "深色",
+    "description": "Dark theme option"
+  },
+  
+    "historySection": {
     "message": "点击历史",
     "description": "历史部分标题"
   },

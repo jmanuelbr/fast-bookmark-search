@@ -12,7 +12,28 @@
   "errorLoadingBookmarks": { "message": "북마크 로드 오류", "description": "로드 오류" },
   "optionsTitle": { "message": "설정", "description": "옵션 제목" },
   "optionsSubtitle": { "message": "빠른 북마크 검색", "description": "부제" },
-  "historySection": { "message": "클릭 기록", "description": "기록 섹션" },
+  "themeSection": {
+    "message": "테마",
+    "description": "Theme section title"
+  },
+  "themeDescription": {
+    "message": "선호하는 테마를 선택하세요. 자동은 시스템 설정을 사용합니다.",
+    "description": "Theme section description"
+  },
+  "themeAuto": {
+    "message": "자동 (시스템)",
+    "description": "Auto theme option"
+  },
+  "themeLight": {
+    "message": "라이트",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "다크",
+    "description": "Dark theme option"
+  },
+  
+    "historySection": { "message": "클릭 기록", "description": "기록 섹션" },
   "historyDescription": { "message": "빠른 액세스를 위해 방문한 마지막 15개 북마크를 저장합니다. 활성화하면 확장 프로그램을 열 때 최근 북마크가 표시됩니다.", "description": "기록 설명" },
   "historyNote": { "message": "참고:", "description": "참고 레이블" },
   "historyNoteText": { "message": "이 옵션을 비활성화해도 기존 기록이 삭제되지 않으며 표시 및 새 항목 추가만 중지됩니다.", "description": "참고 텍스트" },

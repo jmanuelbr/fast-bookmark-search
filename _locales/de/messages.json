@@ -51,7 +51,28 @@
     "message": "Schnelle Lesezeichen-Suche",
     "description": "Untertitel der Optionsseite"
   },
-  "historySection": {
+  "themeSection": {
+    "message": "Design",
+    "description": "Theme section title"
+  },
+  "themeDescription": {
+    "message": "Wählen Sie Ihr bevorzugtes Design. Auto verwendet die Systemeinstellung.",
+    "description": "Theme section description"
+  },
+  "themeAuto": {
+    "message": "Auto (System)",
+    "description": "Auto theme option"
+  },
+  "themeLight": {
+    "message": "Hell",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "Dunkel",
+    "description": "Dark theme option"
+  },
+  
+    "historySection": {
     "message": "Klickverlauf",
     "description": "Titel des Verlaufsbereichs"
   },

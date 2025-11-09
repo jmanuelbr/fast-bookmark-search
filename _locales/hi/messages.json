@@ -12,7 +12,28 @@
   "errorLoadingBookmarks": { "message": "बुकमार्क लोड करने में त्रुटि", "description": "लोडिंग त्रुटि" },
   "optionsTitle": { "message": "सेटिंग्स", "description": "विकल्प शीर्षक" },
   "optionsSubtitle": { "message": "तेज़ बुकमार्क खोज", "description": "उपशीर्षक" },
-  "historySection": { "message": "क्लिक इतिहास", "description": "इतिहास अनुभाग" },
+  "themeSection": {
+    "message": "थीम",
+    "description": "Theme section title"
+  },
+  "themeDescription": {
+    "message": "अपनी पसंदीदा थीम चुनें। ऑटो आपकी सिस्टम प्राथमिकता का उपयोग करता है।",
+    "description": "Theme section description"
+  },
+  "themeAuto": {
+    "message": "ऑटो (सिस्टम)",
+    "description": "Auto theme option"
+  },
+  "themeLight": {
+    "message": "हल्का",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "गहरा",
+    "description": "Dark theme option"
+  },
+  
+    "historySection": { "message": "क्लिक इतिहास", "description": "इतिहास अनुभाग" },
   "historyDescription": { "message": "त्वरित पहुंच के लिए आपके द्वारा देखे गए अंतिम 15 बुकमार्क सहेजें। सक्षम होने पर, एक्सटेंशन खोलते समय आपको अपने हालिया बुकमार्क दिखाई देंगे।", "description": "इतिहास विवरण" },
   "historyNote": { "message": "नोट:", "description": "नोट लेबल" },
   "historyNoteText": { "message": "इस विकल्प को अक्षम करने से मौजूदा इतिहास नहीं हटेगा, यह केवल इसे प्रदर्शित करना और नई वस्तुएं जोड़ना बंद कर देगा।", "description": "नोट पाठ" },

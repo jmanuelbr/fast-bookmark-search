@@ -12,7 +12,28 @@
   "errorLoadingBookmarks": { "message": "Kesalahan memuat bookmark", "description": "Kesalahan memuat" },
   "optionsTitle": { "message": "Pengaturan", "description": "Judul opsi" },
   "optionsSubtitle": { "message": "Pencarian Bookmark Cepat", "description": "Subjudul" },
-  "historySection": { "message": "Riwayat Klik", "description": "Bagian riwayat" },
+  "themeSection": {
+    "message": "Tema",
+    "description": "Theme section title"
+  },
+  "themeDescription": {
+    "message": "Pilih tema pilihan Anda. Auto menggunakan preferensi sistem.",
+    "description": "Theme section description"
+  },
+  "themeAuto": {
+    "message": "Otomatis (Sistem)",
+    "description": "Auto theme option"
+  },
+  "themeLight": {
+    "message": "Terang",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "Gelap",
+    "description": "Dark theme option"
+  },
+  
+    "historySection": { "message": "Riwayat Klik", "description": "Bagian riwayat" },
   "historyDescription": { "message": "Simpan 15 bookmark terakhir yang Anda kunjungi untuk akses cepat. Saat diaktifkan, Anda akan melihat bookmark terbaru saat membuka ekstensi.", "description": "Deskripsi riwayat" },
   "historyNote": { "message": "Catatan:", "description": "Label catatan" },
   "historyNoteText": { "message": "Menonaktifkan opsi ini tidak akan menghapus riwayat yang ada, hanya akan berhenti menampilkannya dan menambahkan item baru.", "description": "Teks catatan" },

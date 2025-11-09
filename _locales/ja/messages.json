@@ -12,7 +12,28 @@
   "errorLoadingBookmarks": { "message": "ブックマークの読み込みエラー", "description": "読み込みエラー" },
   "optionsTitle": { "message": "設定", "description": "オプションタイトル" },
   "optionsSubtitle": { "message": "高速ブックマーク検索", "description": "サブタイトル" },
-  "historySection": { "message": "クリック履歴", "description": "履歴セクション" },
+  "themeSection": {
+    "message": "テーマ",
+    "description": "Theme section title"
+  },
+  "themeDescription": {
+    "message": "お好みのテーマを選択してください。自動ではシステムの設定を使用します。",
+    "description": "Theme section description"
+  },
+  "themeAuto": {
+    "message": "自動（システム）",
+    "description": "Auto theme option"
+  },
+  "themeLight": {
+    "message": "ライト",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "ダーク",
+    "description": "Dark theme option"
+  },
+  
+    "historySection": { "message": "クリック履歴", "description": "履歴セクション" },
   "historyDescription": { "message": "クイックアクセスのために最後に訪問した15個のブックマークを保存します。有効にすると、拡張機能を開いたときに最近のブックマークが表示されます。", "description": "履歴の説明" },
   "historyNote": { "message": "注意：", "description": "注意ラベル" },
   "historyNoteText": { "message": "このオプションを無効にしても既存の履歴は削除されず、表示と新しいアイテムの追加のみが停止されます。", "description": "注意テキスト" },

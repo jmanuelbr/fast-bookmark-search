@@ -12,7 +12,28 @@
   "errorLoadingBookmarks": { "message": "Yer imleri yüklenirken hata", "description": "Yükleme hatası" },
   "optionsTitle": { "message": "Ayarlar", "description": "Seçenekler başlığı" },
   "optionsSubtitle": { "message": "Hızlı Yer İmi Arama", "description": "Alt başlık" },
-  "historySection": { "message": "Tıklama Geçmişi", "description": "Geçmiş bölümü" },
+  "themeSection": {
+    "message": "Tema",
+    "description": "Theme section title"
+  },
+  "themeDescription": {
+    "message": "Tercih ettiğiniz temayı seçin. Otomatik, sistem tercihinizi kullanır.",
+    "description": "Theme section description"
+  },
+  "themeAuto": {
+    "message": "Otomatik (Sistem)",
+    "description": "Auto theme option"
+  },
+  "themeLight": {
+    "message": "Açık",
+    "description": "Light theme option"
+  },
+  "themeDark": {
+    "message": "Koyu",
+    "description": "Dark theme option"
+  },
+  
+    "historySection": { "message": "Tıklama Geçmişi", "description": "Geçmiş bölümü" },
   "historyDescription": { "message": "Hızlı erişim için ziyaret ettiğiniz son 15 yer imini kaydedin. Etkinleştirildiğinde, uzantıyı açtığınızda en son yer imlerinizi göreceksiniz.", "description": "Geçmiş açıklaması" },
   "historyNote": { "message": "Not:", "description": "Not etiketi" },
   "historyNoteText": { "message": "Bu seçeneği devre dışı bırakmak mevcut geçmişi silmez, sadece görüntülemeyi ve yeni öğeler eklemeyi durdurur.", "description": "Not metni" },
