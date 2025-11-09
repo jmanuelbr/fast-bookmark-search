@@ -1,0 +1,154 @@
+{
+  "extName": {
+    "message": "Schnelle Lesezeichen-Suche",
+    "description": "Erweiterungsname"
+  },
+  "extDescription": {
+    "message": "Ultra-schnelle Lesezeichensuche mit intelligenter Indexierung und konfigurierbarem Verlauf",
+    "description": "Erweiterungsbeschreibung"
+  },
+  "searchPlaceholder": {
+    "message": "Lesezeichen durchsuchen...",
+    "description": "Platzhalter für Sucheingabe"
+  },
+  "searchPrompt": {
+    "message": "Tippen zum Suchen...",
+    "description": "Nachricht ohne Suchanfrage"
+  },
+  "searchInBookmarks": {
+    "message": "Tippen, um Ihre Lesezeichen zu durchsuchen",
+    "description": "Anfangsnachricht vor der Suche"
+  },
+  "noResultsFound": {
+    "message": "Keine Ergebnisse gefunden für",
+    "description": "Nachricht bei leerer Suche"
+  },
+  "results": {
+    "message": "Ergebnisse",
+    "description": "Plural für Suchergebnisse"
+  },
+  "result": {
+    "message": "Ergebnis",
+    "description": "Singular für Suchergebnis"
+  },
+  "recent": {
+    "message": "Kürzlich",
+    "description": "Label für kürzlichen Verlauf"
+  },
+  "totalBookmarks": {
+    "message": "Lesezeichen insgesamt",
+    "description": "Label für Gesamtzahl der Lesezeichen"
+  },
+  "errorLoadingBookmarks": {
+    "message": "Fehler beim Laden der Lesezeichen",
+    "description": "Fehlermeldung beim Laden"
+  },
+  "optionsTitle": {
+    "message": "Einstellungen",
+    "description": "Titel der Optionsseite"
+  },
+  "optionsSubtitle": {
+    "message": "Schnelle Lesezeichen-Suche",
+    "description": "Untertitel der Optionsseite"
+  },
+  "historySection": {
+    "message": "Klickverlauf",
+    "description": "Titel des Verlaufsbereichs"
+  },
+  "historyDescription": {
+    "message": "Speichern Sie die letzten 15 besuchten Lesezeichen für schnellen Zugriff. Wenn aktiviert, sehen Sie Ihre neuesten Lesezeichen beim Öffnen der Erweiterung.",
+    "description": "Beschreibung der Verlaufsfunktion"
+  },
+  "historyNote": {
+    "message": "Hinweis:",
+    "description": "Hinweis-Label"
+  },
+  "historyNoteText": {
+    "message": "Das Deaktivieren dieser Option löscht den vorhandenen Verlauf nicht, es hört nur auf, ihn anzuzeigen und neue Elemente hinzuzufügen.",
+    "description": "Beschreibung des Verlaufshinweises"
+  },
+  "languageSection": {
+    "message": "Sprache",
+    "description": "Titel des Sprachbereichs"
+  },
+  "languageDescription": {
+    "message": "Wählen Sie Ihre bevorzugte Sprache für die Erweiterungsoberfläche.",
+    "description": "Beschreibung der Sprachfunktion"
+  },
+  "languageAuto": {
+    "message": "Automatisch erkennen (Browsersprache)",
+    "description": "Option zur automatischen Spracherkennung"
+  },
+  "actionsSection": {
+    "message": "Aktionen",
+    "description": "Titel des Aktionsbereichs"
+  },
+  "clearHistory": {
+    "message": "Verlauf löschen",
+    "description": "Button zum Löschen des Verlaufs"
+  },
+  "clearing": {
+    "message": "Löschen...",
+    "description": "Löschvorgang läuft"
+  },
+  "clearHistoryConfirm": {
+    "message": "Sind Sie sicher, dass Sie den gesamten Klickverlauf löschen möchten?\n\nDiese Aktion kann nicht rückgängig gemacht werden.",
+    "description": "Bestätigungsnachricht zum Löschen"
+  },
+  "historyCleared": {
+    "message": "Verlauf erfolgreich gelöscht",
+    "description": "Erfolgsmeldung nach dem Löschen"
+  },
+  "errorClearingHistory": {
+    "message": "Fehler beim Löschen des Verlaufs",
+    "description": "Fehlermeldung beim Löschen"
+  },
+  "statsSection": {
+    "message": "Statistiken",
+    "description": "Titel des Statistikbereichs"
+  },
+  "historyItems": {
+    "message": "Elemente im Verlauf",
+    "description": "Label für Anzahl der Verlaufselemente"
+  },
+  "totalBookmarksLabel": {
+    "message": "Lesezeichen insgesamt",
+    "description": "Label für Gesamtzahl der Lesezeichen"
+  },
+  "settingsSaved": {
+    "message": "Einstellungen gespeichert",
+    "description": "Nachricht beim Speichern"
+  },
+  "settingsSavedAuto": {
+    "message": "Einstellungen automatisch gespeichert",
+    "description": "Statusnachricht für automatisches Speichern"
+  },
+  "errorLoadingSettings": {
+    "message": "Fehler beim Laden der Einstellungen",
+    "description": "Fehlermeldung beim Laden"
+  },
+  "errorSavingSettings": {
+    "message": "Fehler beim Speichern der Einstellungen",
+    "description": "Fehlermeldung beim Speichern"
+  },
+  "version": {
+    "message": "Version",
+    "description": "Versions-Label"
+  },
+  "langEnglish": { "message": "Englisch", "description": "Englischer Sprachname" },
+  "langSpanish": { "message": "Spanisch", "description": "Spanischer Sprachname" },
+  "langChinese": { "message": "Chinesisch (Mandarin)", "description": "Chinesischer Sprachname" },
+  "langArabic": { "message": "Arabisch", "description": "Arabischer Sprachname" },
+  "langPortuguese": { "message": "Portugiesisch", "description": "Portugiesischer Sprachname" },
+  "langIndonesian": { "message": "Indonesisch", "description": "Indonesischer Sprachname" },
+  "langFrench": { "message": "Französisch", "description": "Französischer Sprachname" },
+  "langJapanese": { "message": "Japanisch", "description": "Japanischer Sprachname" },
+  "langRussian": { "message": "Russisch", "description": "Russischer Sprachname" },
+  "langGerman": { "message": "Deutsch", "description": "Deutscher Sprachname" },
+  "langHindi": { "message": "Hindi", "description": "Hindi-Sprachname" },
+  "langKorean": { "message": "Koreanisch", "description": "Koreanischer Sprachname" },
+  "langItalian": { "message": "Italienisch", "description": "Italienischer Sprachname" },
+  "langTurkish": { "message": "Türkisch", "description": "Türkischer Sprachname" },
+  "langDutch": { "message": "Niederländisch", "description": "Niederländischer Sprachname" }
+}
+

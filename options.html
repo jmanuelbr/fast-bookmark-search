@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="optionsTitle">Settings - Fast Bookmark Search</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚙️ <span data-i18n="optionsTitle">Settings</span></h1>
+      <p class="subtitle" data-i18n="optionsSubtitle">Fast Bookmark Search</p>
+    </header>
+
+    <main>
+      <!-- Sección de Idioma -->
+      <section class="settings-section">
+        <div class="setting-item">
+          <div class="setting-info">
+            <h2>🌍 <span data-i18n="languageSection">Language</span></h2>
+            <p class="description" data-i18n="languageDescription">
+              Choose your preferred language for the extension interface.
+            </p>
+          </div>
+          <div class="setting-control">
+            <select id="languageSelect" class="language-select">
+              <option value="auto" data-i18n="languageAuto">Auto-detect (Browser language)</option>
+              <option value="en" data-i18n="langEnglish">English</option>
+              <option value="es" data-i18n="langSpanish">Spanish</option>
+              <option value="zh_CN" data-i18n="langChinese">Chinese (Mandarin)</option>
+              <option value="ar" data-i18n="langArabic">Arabic</option>
+              <option value="pt" data-i18n="langPortuguese">Portuguese</option>
+              <option value="id" data-i18n="langIndonesian">Indonesian</option>
+              <option value="fr" data-i18n="langFrench">French</option>
+              <option value="ja" data-i18n="langJapanese">Japanese</option>
+              <option value="ru" data-i18n="langRussian">Russian</option>
+              <option value="de" data-i18n="langGerman">German</option>
+              <option value="hi" data-i18n="langHindi">Hindi</option>
+              <option value="ko" data-i18n="langKorean">Korean</option>
+              <option value="it" data-i18n="langItalian">Italian</option>
+              <option value="tr" data-i18n="langTurkish">Turkish</option>
+              <option value="nl" data-i18n="langDutch">Dutch</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de Historial -->
+      <section class="settings-section">
+        <div class="setting-item">
+          <div class="setting-info">
+            <h2>📊 <span data-i18n="historySection">Click History</span></h2>
+            <p class="description" data-i18n="historyDescription">
+              Save the last 15 bookmarks you've visited for quick access.
+              When enabled, you'll see your most recent bookmarks when opening the extension.
+            </p>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="historyEnabled" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="info-box" id="historyInfo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+          </svg>
+          <div>
+            <strong data-i18n="historyNote">Note:</strong>
+            <span data-i18n="historyNoteText">
+              Disabling this option won't delete existing history,
+              it will only stop displaying it and adding new items.
+            </span>
+          </div>
+        </div>
+
+        <!-- Acción de limpiar historial dentro de la misma sección -->
+        <div class="history-actions">
+          <button id="clearHistory" class="button button-secondary">
+            🗑️ <span data-i18n="clearHistory">Clear History</span>
+          </button>
+          <div id="clearMessage" class="message hidden"></div>
+        </div>
+      </section>
+
+      <!-- Sección de Estadísticas -->
+      <section class="stats-section">
+        <h3>📈 <span data-i18n="statsSection">Statistics</span></h3>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="historyCount">-</div>
+            <div class="stat-label" data-i18n="historyItems">Items in history</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="totalBookmarks">-</div>
+            <div class="stat-label" data-i18n="totalBookmarksLabel">Total bookmarks</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="status" id="status">
+        <span class="status-indicator"></span>
+        <span id="statusText" data-i18n="settingsSavedAuto">Settings saved automatically</span>
+      </div>
+      <div class="version">
+        <span data-i18n="version">Version</span> 1.4.1
+      </div>
+    </footer>
+  </div>
+
+  <script src="i18n-dynamic.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

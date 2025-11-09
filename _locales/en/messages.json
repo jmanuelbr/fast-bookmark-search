@@ -1,0 +1,208 @@
+{
+  "extName": {
+    "message": "Fast Bookmark Search",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Ultra-fast bookmark search with smart indexing and configurable history",
+    "description": "Extension description"
+  },
+  
+  "searchPlaceholder": {
+    "message": "Search bookmarks...",
+    "description": "Placeholder for search input"
+  },
+  "searchPrompt": {
+    "message": "Type to search...",
+    "description": "Message when no search query"
+  },
+  "searchInBookmarks": {
+    "message": "Type to search your bookmarks",
+    "description": "Initial message before search"
+  },
+  "noResultsFound": {
+    "message": "No results found for",
+    "description": "Message when search returns no results"
+  },
+  "results": {
+    "message": "results",
+    "description": "Plural for search results"
+  },
+  "result": {
+    "message": "result",
+    "description": "Singular for search result"
+  },
+  "recent": {
+    "message": "Recent",
+    "description": "Label for recent history"
+  },
+  "totalBookmarks": {
+    "message": "total bookmarks",
+    "description": "Label for total bookmarks count"
+  },
+  "errorLoadingBookmarks": {
+    "message": "Error loading bookmarks",
+    "description": "Error message when bookmarks fail to load"
+  },
+  
+  "optionsTitle": {
+    "message": "Settings",
+    "description": "Options page title"
+  },
+  "optionsSubtitle": {
+    "message": "Fast Bookmark Search",
+    "description": "Options page subtitle"
+  },
+  
+  "historySection": {
+    "message": "Click History",
+    "description": "History section title"
+  },
+  "historyDescription": {
+    "message": "Save the last 15 bookmarks you've visited for quick access. When enabled, you'll see your most recent bookmarks when opening the extension.",
+    "description": "History feature description"
+  },
+  "historyNote": {
+    "message": "Note:",
+    "description": "Note label"
+  },
+  "historyNoteText": {
+    "message": "Disabling this option won't delete existing history, it will only stop displaying it and adding new items.",
+    "description": "History note description"
+  },
+  
+  "languageSection": {
+    "message": "Language",
+    "description": "Language section title"
+  },
+  "languageDescription": {
+    "message": "Choose your preferred language for the extension interface.",
+    "description": "Language feature description"
+  },
+  "languageAuto": {
+    "message": "Auto-detect (Browser language)",
+    "description": "Auto-detect language option"
+  },
+  
+  "actionsSection": {
+    "message": "Actions",
+    "description": "Actions section title"
+  },
+  "clearHistory": {
+    "message": "Clear History",
+    "description": "Clear history button"
+  },
+  "clearing": {
+    "message": "Clearing...",
+    "description": "Clearing in progress"
+  },
+  "clearHistoryConfirm": {
+    "message": "Are you sure you want to delete all click history?\n\nThis action cannot be undone.",
+    "description": "Confirmation message for clearing history"
+  },
+  "historyCleared": {
+    "message": "History cleared successfully",
+    "description": "Success message after clearing history"
+  },
+  "errorClearingHistory": {
+    "message": "Error clearing history",
+    "description": "Error message when clearing fails"
+  },
+  
+  "statsSection": {
+    "message": "Statistics",
+    "description": "Statistics section title"
+  },
+  "historyItems": {
+    "message": "Items in history",
+    "description": "Label for history items count"
+  },
+  "totalBookmarksLabel": {
+    "message": "Total bookmarks",
+    "description": "Label for total bookmarks"
+  },
+  
+  "settingsSaved": {
+    "message": "Settings saved",
+    "description": "Message when settings are saved"
+  },
+  "settingsSavedAuto": {
+    "message": "Settings saved automatically",
+    "description": "Status message for auto-save"
+  },
+  "errorLoadingSettings": {
+    "message": "Error loading settings",
+    "description": "Error message when settings fail to load"
+  },
+  "errorSavingSettings": {
+    "message": "Error saving settings",
+    "description": "Error message when settings fail to save"
+  },
+  
+  "version": {
+    "message": "Version",
+    "description": "Version label"
+  },
+  
+  "langEnglish": {
+    "message": "English",
+    "description": "English language name"
+  },
+  "langSpanish": {
+    "message": "Spanish",
+    "description": "Spanish language name"
+  },
+  "langChinese": {
+    "message": "Chinese (Mandarin)",
+    "description": "Chinese language name"
+  },
+  "langArabic": {
+    "message": "Arabic",
+    "description": "Arabic language name"
+  },
+  "langPortuguese": {
+    "message": "Portuguese",
+    "description": "Portuguese language name"
+  },
+  "langIndonesian": {
+    "message": "Indonesian",
+    "description": "Indonesian language name"
+  },
+  "langFrench": {
+    "message": "French",
+    "description": "French language name"
+  },
+  "langJapanese": {
+    "message": "Japanese",
+    "description": "Japanese language name"
+  },
+  "langRussian": {
+    "message": "Russian",
+    "description": "Russian language name"
+  },
+  "langGerman": {
+    "message": "German",
+    "description": "German language name"
+  },
+  "langHindi": {
+    "message": "Hindi",
+    "description": "Hindi language name"
+  },
+  "langKorean": {
+    "message": "Korean",
+    "description": "Korean language name"
+  },
+  "langItalian": {
+    "message": "Italian",
+    "description": "Italian language name"
+  },
+  "langTurkish": {
+    "message": "Turkish",
+    "description": "Turkish language name"
+  },
+  "langDutch": {
+    "message": "Dutch",
+    "description": "Dutch language name"
+  }
+}
+

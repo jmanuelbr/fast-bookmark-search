@@ -1,0 +1,208 @@
+{
+  "extName": {
+    "message": "Búsqueda Rápida de Marcadores",
+    "description": "Nombre de la extensión"
+  },
+  "extDescription": {
+    "message": "Búsqueda ultra-rápida de marcadores con indexación inteligente e historial configurable",
+    "description": "Descripción de la extensión"
+  },
+  
+  "searchPlaceholder": {
+    "message": "Buscar marcadores...",
+    "description": "Placeholder para el campo de búsqueda"
+  },
+  "searchPrompt": {
+    "message": "Escribe para buscar...",
+    "description": "Mensaje cuando no hay búsqueda"
+  },
+  "searchInBookmarks": {
+    "message": "Escribe para buscar en tus marcadores",
+    "description": "Mensaje inicial antes de buscar"
+  },
+  "noResultsFound": {
+    "message": "No se encontraron resultados para",
+    "description": "Mensaje cuando la búsqueda no devuelve resultados"
+  },
+  "results": {
+    "message": "resultados",
+    "description": "Plural para resultados de búsqueda"
+  },
+  "result": {
+    "message": "resultado",
+    "description": "Singular para resultado de búsqueda"
+  },
+  "recent": {
+    "message": "Recientes",
+    "description": "Etiqueta para historial reciente"
+  },
+  "totalBookmarks": {
+    "message": "marcadores totales",
+    "description": "Etiqueta para el total de marcadores"
+  },
+  "errorLoadingBookmarks": {
+    "message": "Error al cargar marcadores",
+    "description": "Mensaje de error cuando fallan al cargar los marcadores"
+  },
+  
+  "optionsTitle": {
+    "message": "Configuración",
+    "description": "Título de la página de opciones"
+  },
+  "optionsSubtitle": {
+    "message": "Búsqueda Rápida de Marcadores",
+    "description": "Subtítulo de la página de opciones"
+  },
+  
+  "historySection": {
+    "message": "Historial de Clics",
+    "description": "Título de la sección de historial"
+  },
+  "historyDescription": {
+    "message": "Guarda los últimos 15 marcadores que has visitado para acceso rápido. Cuando está habilitado, verás tus marcadores más recientes al abrir la extensión.",
+    "description": "Descripción de la función de historial"
+  },
+  "historyNote": {
+    "message": "Nota:",
+    "description": "Etiqueta de nota"
+  },
+  "historyNoteText": {
+    "message": "Desactivar esta opción no eliminará el historial existente, solo dejará de mostrarlo y de agregar nuevos elementos.",
+    "description": "Descripción de la nota de historial"
+  },
+  
+  "languageSection": {
+    "message": "Idioma",
+    "description": "Título de la sección de idioma"
+  },
+  "languageDescription": {
+    "message": "Elige tu idioma preferido para la interfaz de la extensión.",
+    "description": "Descripción de la función de idioma"
+  },
+  "languageAuto": {
+    "message": "Detectar automáticamente (Idioma del navegador)",
+    "description": "Opción de detección automática de idioma"
+  },
+  
+  "actionsSection": {
+    "message": "Acciones",
+    "description": "Título de la sección de acciones"
+  },
+  "clearHistory": {
+    "message": "Limpiar Historial",
+    "description": "Botón de limpiar historial"
+  },
+  "clearing": {
+    "message": "Limpiando...",
+    "description": "Limpieza en progreso"
+  },
+  "clearHistoryConfirm": {
+    "message": "¿Estás seguro de que quieres eliminar todo el historial de clics?\n\nEsta acción no se puede deshacer.",
+    "description": "Mensaje de confirmación para limpiar historial"
+  },
+  "historyCleared": {
+    "message": "Historial limpiado correctamente",
+    "description": "Mensaje de éxito después de limpiar historial"
+  },
+  "errorClearingHistory": {
+    "message": "Error al limpiar el historial",
+    "description": "Mensaje de error cuando falla la limpieza"
+  },
+  
+  "statsSection": {
+    "message": "Estadísticas",
+    "description": "Título de la sección de estadísticas"
+  },
+  "historyItems": {
+    "message": "Elementos en historial",
+    "description": "Etiqueta para el conteo de elementos en historial"
+  },
+  "totalBookmarksLabel": {
+    "message": "Total de marcadores",
+    "description": "Etiqueta para el total de marcadores"
+  },
+  
+  "settingsSaved": {
+    "message": "Configuración guardada",
+    "description": "Mensaje cuando se guarda la configuración"
+  },
+  "settingsSavedAuto": {
+    "message": "Configuración guardada automáticamente",
+    "description": "Mensaje de estado para guardado automático"
+  },
+  "errorLoadingSettings": {
+    "message": "Error al cargar configuración",
+    "description": "Mensaje de error cuando falla la carga de configuración"
+  },
+  "errorSavingSettings": {
+    "message": "Error al guardar configuración",
+    "description": "Mensaje de error cuando falla el guardado de configuración"
+  },
+  
+  "version": {
+    "message": "Versión",
+    "description": "Etiqueta de versión"
+  },
+  
+  "langEnglish": {
+    "message": "Inglés",
+    "description": "Nombre del idioma inglés"
+  },
+  "langSpanish": {
+    "message": "Español",
+    "description": "Nombre del idioma español"
+  },
+  "langChinese": {
+    "message": "Chino (Mandarín)",
+    "description": "Nombre del idioma chino"
+  },
+  "langArabic": {
+    "message": "Árabe",
+    "description": "Nombre del idioma árabe"
+  },
+  "langPortuguese": {
+    "message": "Portugués",
+    "description": "Nombre del idioma portugués"
+  },
+  "langIndonesian": {
+    "message": "Indonesio",
+    "description": "Nombre del idioma indonesio"
+  },
+  "langFrench": {
+    "message": "Francés",
+    "description": "Nombre del idioma francés"
+  },
+  "langJapanese": {
+    "message": "Japonés",
+    "description": "Nombre del idioma japonés"
+  },
+  "langRussian": {
+    "message": "Ruso",
+    "description": "Nombre del idioma ruso"
+  },
+  "langGerman": {
+    "message": "Alemán",
+    "description": "Nombre del idioma alemán"
+  },
+  "langHindi": {
+    "message": "Hindi",
+    "description": "Nombre del idioma hindi"
+  },
+  "langKorean": {
+    "message": "Coreano",
+    "description": "Nombre del idioma coreano"
+  },
+  "langItalian": {
+    "message": "Italiano",
+    "description": "Nombre del idioma italiano"
+  },
+  "langTurkish": {
+    "message": "Turco",
+    "description": "Nombre del idioma turco"
+  },
+  "langDutch": {
+    "message": "Neerlandés",
+    "description": "Nombre del idioma neerlandés"
+  }
+}
+

@@ -1,0 +1,208 @@
+{
+  "extName": {
+    "message": "快速书签搜索",
+    "description": "扩展名称"
+  },
+  "extDescription": {
+    "message": "具有智能索引和可配置历史记录的超快速书签搜索",
+    "description": "扩展描述"
+  },
+  
+  "searchPlaceholder": {
+    "message": "搜索书签...",
+    "description": "搜索输入占位符"
+  },
+  "searchPrompt": {
+    "message": "输入以搜索...",
+    "description": "无搜索查询时的消息"
+  },
+  "searchInBookmarks": {
+    "message": "输入以搜索您的书签",
+    "description": "搜索前的初始消息"
+  },
+  "noResultsFound": {
+    "message": "未找到结果",
+    "description": "搜索无结果时的消息"
+  },
+  "results": {
+    "message": "结果",
+    "description": "搜索结果的复数"
+  },
+  "result": {
+    "message": "结果",
+    "description": "搜索结果的单数"
+  },
+  "recent": {
+    "message": "最近",
+    "description": "最近历史记录的标签"
+  },
+  "totalBookmarks": {
+    "message": "总书签数",
+    "description": "总书签数的标签"
+  },
+  "errorLoadingBookmarks": {
+    "message": "加载书签时出错",
+    "description": "加载书签失败时的错误消息"
+  },
+  
+  "optionsTitle": {
+    "message": "设置",
+    "description": "选项页面标题"
+  },
+  "optionsSubtitle": {
+    "message": "快速书签搜索",
+    "description": "选项页面副标题"
+  },
+  
+  "historySection": {
+    "message": "点击历史",
+    "description": "历史部分标题"
+  },
+  "historyDescription": {
+    "message": "保存您访问过的最后15个书签以便快速访问。启用后，打开扩展时您将看到最近的书签。",
+    "description": "历史功能描述"
+  },
+  "historyNote": {
+    "message": "注意：",
+    "description": "注意标签"
+  },
+  "historyNoteText": {
+    "message": "禁用此选项不会删除现有历史记录，只会停止显示它并添加新项目。",
+    "description": "历史注意描述"
+  },
+  
+  "languageSection": {
+    "message": "语言",
+    "description": "语言部分标题"
+  },
+  "languageDescription": {
+    "message": "选择扩展界面的首选语言。",
+    "description": "语言功能描述"
+  },
+  "languageAuto": {
+    "message": "自动检测（浏览器语言）",
+    "description": "自动检测语言选项"
+  },
+  
+  "actionsSection": {
+    "message": "操作",
+    "description": "操作部分标题"
+  },
+  "clearHistory": {
+    "message": "清除历史",
+    "description": "清除历史按钮"
+  },
+  "clearing": {
+    "message": "清除中...",
+    "description": "清除进行中"
+  },
+  "clearHistoryConfirm": {
+    "message": "您确定要删除所有点击历史记录吗？\n\n此操作无法撤消。",
+    "description": "清除历史的确认消息"
+  },
+  "historyCleared": {
+    "message": "历史记录已成功清除",
+    "description": "清除历史后的成功消息"
+  },
+  "errorClearingHistory": {
+    "message": "清除历史时出错",
+    "description": "清除失败时的错误消息"
+  },
+  
+  "statsSection": {
+    "message": "统计",
+    "description": "统计部分标题"
+  },
+  "historyItems": {
+    "message": "历史记录中的项目",
+    "description": "历史项目计数的标签"
+  },
+  "totalBookmarksLabel": {
+    "message": "总书签数",
+    "description": "总书签的标签"
+  },
+  
+  "settingsSaved": {
+    "message": "设置已保存",
+    "description": "保存设置时的消息"
+  },
+  "settingsSavedAuto": {
+    "message": "设置自动保存",
+    "description": "自动保存的状态消息"
+  },
+  "errorLoadingSettings": {
+    "message": "加载设置时出错",
+    "description": "设置加载失败时的错误消息"
+  },
+  "errorSavingSettings": {
+    "message": "保存设置时出错",
+    "description": "设置保存失败时的错误消息"
+  },
+  
+  "version": {
+    "message": "版本",
+    "description": "版本标签"
+  },
+  
+  "langEnglish": {
+    "message": "英语",
+    "description": "英语语言名称"
+  },
+  "langSpanish": {
+    "message": "西班牙语",
+    "description": "西班牙语语言名称"
+  },
+  "langChinese": {
+    "message": "中文（普通话）",
+    "description": "中文语言名称"
+  },
+  "langArabic": {
+    "message": "阿拉伯语",
+    "description": "阿拉伯语语言名称"
+  },
+  "langPortuguese": {
+    "message": "葡萄牙语",
+    "description": "葡萄牙语语言名称"
+  },
+  "langIndonesian": {
+    "message": "印度尼西亚语",
+    "description": "印度尼西亚语语言名称"
+  },
+  "langFrench": {
+    "message": "法语",
+    "description": "法语语言名称"
+  },
+  "langJapanese": {
+    "message": "日语",
+    "description": "日语语言名称"
+  },
+  "langRussian": {
+    "message": "俄语",
+    "description": "俄语语言名称"
+  },
+  "langGerman": {
+    "message": "德语",
+    "description": "德语语言名称"
+  },
+  "langHindi": {
+    "message": "印地语",
+    "description": "印地语语言名称"
+  },
+  "langKorean": {
+    "message": "韩语",
+    "description": "韩语语言名称"
+  },
+  "langItalian": {
+    "message": "意大利语",
+    "description": "意大利语语言名称"
+  },
+  "langTurkish": {
+    "message": "土耳其语",
+    "description": "土耳其语语言名称"
+  },
+  "langDutch": {
+    "message": "荷兰语",
+    "description": "荷兰语语言名称"
+  }
+}
+
