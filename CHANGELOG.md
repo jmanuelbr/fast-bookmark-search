@@ -1,5 +1,36 @@
 # 📝 Changelog - Fast Bookmark Search
 
+## [1.6.0] - 2026-07-04
+
+### ✨ Nuevas Funcionalidades
+
+#### 🗂️ Saltar a pestaña existente
+- Al abrir un marcador, si la página ya está abierta en otra pestaña, la extensión salta a esa pestaña en lugar de abrir una nueva
+- Coincidencia por **URL normalizada**: ignora el fragmento (`#...`) y la barra final, pero respeta el query string (`?...`)
+- Busca en **todas las ventanas**; si hay varias coincidencias, salta a la usada más recientemente (`lastAccessed`)
+- Nuevo ajuste `switchToExistingTab` en Opciones → sección **Pestañas** (activado por defecto)
+- Requiere el nuevo permiso `tabs` (ver Política de Privacidad)
+
+#### 🔎 Fuzzy search por subsecuencia (escalonado)
+- Coincidencia por subsecuencia estilo command palette: `gh` → **G**it**H**ub, `dwnld` → **d**o**w**n**l**oa**d**s
+- **Escalonado**: el motor de búsqueda exacto se mantiene intacto y como camino primario; el fuzzy solo se ejecuta cuando la query tiene ≥3 caracteres y el resultado exacto se queda corto (<8), añadiéndose por debajo
+- Diseñado para **no impactar jamás el rendimiento** del camino de búsqueda actual (ver ADR-0002)
+- Resaltado de las letras coincidentes en resultados fuzzy, con indicador visual `≈`
+
+#### 🎯 Otras mejoras
+- **Ranking por recencia de uso**: los marcadores abiertos recientemente (según el historial de clics) suben en los resultados
+- **Teclas modificadoras**: `Ctrl/Cmd+Enter` y `Ctrl/Cmd+clic` fuerzan abrir en una pestaña nueva (ignoran el salto a pestaña existente)
+
+#### 🛠️ Cambios técnicos
+- `manifest.json`: añadido el permiso `tabs`; versión → 1.6.0
+- `popup.js`: `BookmarkSearchEngine` con `recencyMap`, `fuzzySubsequence()`, `highlightPositions()`; nueva lógica `openBookmark()` / `findExistingTab()` / `normalizeUrlForMatch()`
+- `background.js`: eliminado el handler de comando `open-search` que nunca se disparaba (no había sección `commands`)
+- `options.html` / `options.js`: nueva sección **Pestañas** con el toggle `switchToExistingTab`
+- i18n: nuevas claves `tabsSection`, `tabsDescription`, `tabsNoteText` en los 15 idiomas
+- Nuevos documentos: `CONTEXT.md` (glosario), `docs/adr/0001` (permiso tabs), `docs/adr/0002` (fuzzy escalonado)
+
+---
+
 ## [1.4.1] - 2025-11-09
 
 ### 🔄 Mejora Principal: Cambio Dinámico de Idioma

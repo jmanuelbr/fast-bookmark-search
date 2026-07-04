@@ -54,27 +54,6 @@
     "description": "Subtítulo de la página de opciones"
   },
   
-  "themeSection": {
-    "message": "Tema",
-    "description": "Título de la sección de tema"
-  },
-  "themeDescription": {
-    "message": "Elige tu tema preferido. Auto usa la preferencia de tu sistema.",
-    "description": "Descripción de la sección de tema"
-  },
-  "themeAuto": {
-    "message": "Auto (Sistema)",
-    "description": "Opción de tema automático"
-  },
-  "themeLight": {
-    "message": "Claro",
-    "description": "Opción de tema claro"
-  },
-  "themeDark": {
-    "message": "Oscuro",
-    "description": "Opción de tema oscuro"
-  },
-  
   "historySection": {
     "message": "Historial de Clics",
     "description": "Título de la sección de historial"
@@ -91,7 +70,20 @@
     "message": "Desactivar esta opción no eliminará el historial existente, solo dejará de mostrarlo y de agregar nuevos elementos.",
     "description": "Descripción de la nota de historial"
   },
-  
+
+  "tabsSection": {
+    "message": "Pestañas",
+    "description": "Título de la sección de pestañas"
+  },
+  "tabsDescription": {
+    "message": "Al abrir un marcador, si la página ya está abierta en otra pestaña, saltar a esa pestaña en lugar de abrir una nueva.",
+    "description": "Descripción de la función de saltar a pestaña existente"
+  },
+  "tabsNoteText": {
+    "message": "Mantén pulsado Ctrl (Cmd en Mac) al abrir un resultado para forzar una pestaña nueva.",
+    "description": "Nota sobre la tecla modificadora"
+  },
+
   "languageSection": {
     "message": "Idioma",
     "description": "Título de la sección de idioma"

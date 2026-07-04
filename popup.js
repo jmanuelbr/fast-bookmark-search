@@ -1,7 +1,7 @@
 // ============================================
 // VERSIÓN Y DEBUG
 // ============================================
-console.log('🚀 POPUP.JS CARGADO - Versión: 1.5.1-FIXED - ' + new Date().toISOString());
+console.log('🚀 POPUP.JS CARGADO - Versión: 1.6.0 - ' + new Date().toISOString());
 console.log('✅ Protecciones isDOMReady: ACTIVAS');
 
 // ============================================
@@ -23,6 +23,17 @@ class BookmarkSearchEngine {
     this.bookmarks = [];
     this.index = new Map();
     this.selectedIndex = -1;
+    // Mapa url → posición en el historial (0 = más reciente). Alimenta el boost por recencia.
+    this.recencyMap = new Map();
+  }
+
+  // Alimenta el boost por recencia a partir del historial de clics.
+  // No es frecuencia: solo posición dentro de las últimas URLs distintas.
+  setRecencyData(history) {
+    this.recencyMap.clear();
+    (history || []).forEach((item, i) => {
+      if (item && item.url) this.recencyMap.set(item.url, i);
+    });
   }
 
   // Normaliza texto para búsqueda (elimina acentos, minúsculas)
@@ -138,7 +149,88 @@ class BookmarkSearchEngine {
       }
     }
 
+    // Boost por recencia de uso: sube los bookmarks que el usuario abrió
+    // recientemente (según clickHistory). Cuanto más arriba en el historial, más peso.
+    if (this.recencyMap.has(bookmark.url)) {
+      const rank = this.recencyMap.get(bookmark.url);
+      score += Math.max(20, 260 - rank * 16);
+    }
+
     return score;
+  }
+
+  // ============================================
+  // Fuzzy search por subsecuencia (red de seguridad escalonada)
+  // ============================================
+
+  // Comprueba si `query` (normalizada, sin espacios) es subsecuencia de `text`
+  // (normalizado). Devuelve { score, positions } o null si no casa.
+  // Las posiciones se calculan sobre el texto normalizado; como la
+  // normalización preserva la longitud para el alfabeto latino habitual, se
+  // reutilizan sobre el texto original (mismo criterio que highlightMatch).
+  fuzzySubsequence(query, text) {
+    if (!query || !text) return null;
+
+    let qi = 0;
+    let score = 0;
+    let streak = 0;
+    let prevMatchIdx = -2;
+    const positions = [];
+
+    for (let ti = 0; ti < text.length && qi < query.length; ti++) {
+      if (text[ti] === query[qi]) {
+        positions.push(ti);
+
+        // Bonus por caracteres consecutivos (match compacto = mejor)
+        if (prevMatchIdx === ti - 1) {
+          streak++;
+          score += 5 + streak * 3;
+        } else {
+          streak = 0;
+          score += 1;
+        }
+
+        // Bonus por match en inicio de palabra
+        if (ti === 0 || /[\s\/\.\-_>]/.test(text[ti - 1])) {
+          score += 10;
+        }
+
+        prevMatchIdx = ti;
+        qi++;
+      }
+    }
+
+    // Solo es match si se consumió toda la query
+    if (qi < query.length) return null;
+
+    // Penalización leve por longitud: preferimos matches más ajustados
+    score -= text.length * 0.1;
+
+    return { score, positions };
+  }
+
+  // Resalta caracteres concretos por posición (para resultados fuzzy).
+  highlightPositions(text, positions) {
+    if (!text || !positions || positions.length === 0) return text;
+
+    const set = new Set(positions);
+    let result = '';
+    let inSpan = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const on = set.has(i);
+      if (on && !inSpan) {
+        result += '<span class="highlight">';
+        inSpan = true;
+      } else if (!on && inSpan) {
+        result += '</span>';
+        inSpan = false;
+      }
+      result += text[i];
+    }
+    if (inSpan) result += '</span>';
+
+    return result;
   }
 
   // Búsqueda ultra-rápida
@@ -169,24 +261,71 @@ class BookmarkSearchEngine {
       this.bookmarks.forEach((_, idx) => candidateIndices.add(idx));
     }
 
-    // Calcular scores y filtrar
+    // Calcular scores y filtrar (CAMINO RÁPIDO EXACTO — sin cambios de comportamiento)
     const results = [];
+    const matchedIndices = new Set();
     candidateIndices.forEach(idx => {
       const bookmark = this.bookmarks[idx];
       const score = this.calculateScore(bookmark, normalizedQuery);
-      
+
       if (score > 0) {
         results.push({
           ...bookmark,
           score
         });
+        matchedIndices.add(idx);
       }
     });
 
-    // Ordenar por score y limitar resultados
-    return results
-      .sort((a, b) => b.score - a.score)
-      .slice(0, limit);
+    // Ordenar los resultados exactos por score
+    results.sort((a, b) => b.score - a.score);
+
+    // ============================================
+    // FUZZY ESCALONADO (red de seguridad)
+    // Solo se ejecuta si la query tiene ≥3 caracteres y el camino exacto
+    // se quedó corto (<8 resultados). En el uso normal ni se ejecuta.
+    // ============================================
+    const rawQuery = query.trim();
+    const FUZZY_MIN_LENGTH = 3;
+    const FUZZY_EXACT_THRESHOLD = 8;
+
+    if (rawQuery.length >= FUZZY_MIN_LENGTH && results.length < FUZZY_EXACT_THRESHOLD) {
+      const fuzzyQuery = normalizedQuery.replace(/\s+/g, '');
+      const fuzzyResults = [];
+
+      if (fuzzyQuery.length >= FUZZY_MIN_LENGTH) {
+        this.bookmarks.forEach((bookmark, idx) => {
+          if (matchedIndices.has(idx)) return; // ya está en los exactos
+
+          const titleNorm = this.normalizeText(bookmark.title);
+          const urlNorm = this.normalizeText(bookmark.url);
+
+          const titleMatch = this.fuzzySubsequence(fuzzyQuery, titleNorm);
+          const urlMatch = this.fuzzySubsequence(fuzzyQuery, urlNorm);
+
+          if (!titleMatch && !urlMatch) return;
+
+          // El título pesa más que la URL
+          const titleScore = titleMatch ? titleMatch.score * 1.5 : -Infinity;
+          const urlScore = urlMatch ? urlMatch.score : -Infinity;
+
+          fuzzyResults.push({
+            ...bookmark,
+            score: Math.max(titleScore, urlScore),
+            isFuzzy: true,
+            fuzzyTitlePositions: titleMatch ? titleMatch.positions : [],
+            fuzzyUrlPositions: urlMatch ? urlMatch.positions : []
+          });
+        });
+
+        fuzzyResults.sort((a, b) => b.score - a.score);
+      }
+
+      // Concatenar: exactos SIEMPRE primero, fuzzy debajo
+      return results.concat(fuzzyResults).slice(0, limit);
+    }
+
+    return results.slice(0, limit);
   }
 
   // Resalta texto coincidente
@@ -248,6 +387,7 @@ let clickHistory = []; // Inicializado como array vacío
 let currentDisplayedItems = []; // Guardar referencia a items actuales (resultados o historial)
 let historyEnabled = true; // Por defecto habilitado
 let isHistoryLoaded = false; // Flag para saber si el historial ya se cargó
+let switchToExistingTab = true; // Feature A: saltar a pestaña existente (por defecto ON)
 
 // 📊 Funciones de Historial
 
@@ -259,12 +399,15 @@ async function loadSettings() {
       historyEnabled: true // Por defecto habilitado
     };
     historyEnabled = settings.historyEnabled;
-    console.log(`⚙️ Configuración cargada: Historial ${historyEnabled ? 'habilitado' : 'deshabilitado'}`);
+    // Por defecto ON: solo se desactiva si el usuario lo puso explícitamente en false
+    switchToExistingTab = settings.switchToExistingTab !== false;
+    console.log(`⚙️ Configuración cargada: Historial ${historyEnabled ? 'habilitado' : 'deshabilitado'}, Saltar a pestaña ${switchToExistingTab ? 'ON' : 'OFF'}`);
     return settings;
   } catch (error) {
     console.error('Error cargando configuración:', error);
     historyEnabled = true; // Por defecto habilitado en caso de error
-    return { historyEnabled: true };
+    switchToExistingTab = true;
+    return { historyEnabled: true, switchToExistingTab: true };
   }
 }
 
@@ -274,6 +417,7 @@ async function loadHistory() {
     const result = await chrome.storage.local.get([HISTORY_STORAGE_KEY]);
     clickHistory = result[HISTORY_STORAGE_KEY] || [];
     isHistoryLoaded = true; // Marcar como cargado
+    searchEngine.setRecencyData(clickHistory); // Alimentar boost por recencia
     console.log(`📊 Historial cargado: ${clickHistory.length} elementos`);
     return clickHistory;
   } catch (error) {
@@ -334,10 +478,76 @@ async function addToHistory(bookmark) {
     clickHistory = clickHistory.slice(0, HISTORY_LIMIT);
   }
 
+  // Actualizar boost por recencia con el historial nuevo
+  searchEngine.setRecencyData(clickHistory);
+
   // Guardar en storage
   await saveHistory();
   
   console.log(`➕ Agregado al historial: ${bookmark.title}`);
+}
+
+// ============================================
+// Feature A: apertura inteligente (saltar a pestaña existente)
+// ============================================
+
+// Normaliza una URL para comparar "misma página": ignora el fragmento (#...)
+// y la barra final, pero respeta el query string (?...).
+function normalizeUrlForMatch(url) {
+  try {
+    const u = new URL(url);
+    u.hash = '';
+    let normalized = u.href;
+    // Quitar barra final (salvo que la ruta sea solo "/")
+    if (normalized.endsWith('/') && u.pathname !== '/') {
+      normalized = normalized.slice(0, -1);
+    } else if (u.pathname === '/' && !u.search) {
+      normalized = normalized.replace(/\/$/, '');
+    }
+    return normalized;
+  } catch {
+    return url;
+  }
+}
+
+// Busca una pestaña abierta que corresponda a la URL (en todas las ventanas).
+// Si hay varias, devuelve la usada más recientemente (lastAccessed).
+async function findExistingTab(url) {
+  try {
+    const target = normalizeUrlForMatch(url);
+    const tabs = await chrome.tabs.query({});
+    const matches = tabs.filter(t => t.url && normalizeUrlForMatch(t.url) === target);
+    if (matches.length === 0) return null;
+    matches.sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0));
+    return matches[0];
+  } catch (error) {
+    console.error('Error buscando pestaña existente:', error);
+    return null;
+  }
+}
+
+// Abre un bookmark: salta a la pestaña existente si procede, o abre una nueva.
+// forceNewTab (Ctrl/Cmd) ignora el salto y fuerza pestaña nueva.
+async function openBookmark(bookmark, forceNewTab = false) {
+  // 📊 Registrar en historial antes de abrir (sigue contando como "uso")
+  await addToHistory(bookmark);
+
+  const url = bookmark.url;
+
+  if (!forceNewTab && switchToExistingTab) {
+    const existing = await findExistingTab(url);
+    if (existing) {
+      await chrome.tabs.update(existing.id, { active: true });
+      if (existing.windowId !== undefined) {
+        await chrome.windows.update(existing.windowId, { focused: true });
+      }
+      window.close();
+      return;
+    }
+  }
+
+  chrome.tabs.create({ url });
+  window.close();
 }
 
 // Obtener favicon de una URL
@@ -478,16 +688,25 @@ function displayResults(results, query) {
   // Guardar referencia a los resultados actuales
   currentDisplayedItems = results;
 
-  const html = results.map((bookmark, index) => `
-    <div class="result-item" data-index="${index}" data-url="${bookmark.url}">
+  const html = results.map((bookmark, index) => {
+    // Resultados fuzzy: resaltar por posiciones. Exactos: resaltado por subcadena.
+    const titleHtml = bookmark.isFuzzy
+      ? searchEngine.highlightPositions(bookmark.title, bookmark.fuzzyTitlePositions)
+      : searchEngine.highlightMatch(bookmark.title, query);
+    const urlHtml = bookmark.isFuzzy
+      ? searchEngine.highlightPositions(bookmark.url, bookmark.fuzzyUrlPositions)
+      : searchEngine.highlightMatch(bookmark.url, query);
+    return `
+    <div class="result-item${bookmark.isFuzzy ? ' fuzzy-item' : ''}" data-index="${index}" data-url="${bookmark.url}">
       <img class="result-favicon" src="${getFaviconUrl(bookmark.url)}" alt="">
       <div class="result-content">
-        <div class="result-title">${searchEngine.highlightMatch(bookmark.title, query)}</div>
-        <div class="result-url">${searchEngine.highlightMatch(bookmark.url, query)}</div>
+        <div class="result-title">${titleHtml}</div>
+        <div class="result-url">${urlHtml}</div>
         ${bookmark.path ? `<div class="result-path">${bookmark.path}</div>` : ''}
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 
   resultsList.innerHTML = html;
 
@@ -495,15 +714,11 @@ function displayResults(results, query) {
   const items = resultsList.querySelectorAll('.result-item');
   items.forEach((item, index) => {
     // Event listener para click en el item
-    item.addEventListener('click', async () => {
-      const url = item.dataset.url;
-      
-      // 📊 Agregar al historial antes de abrir
+    item.addEventListener('click', async (e) => {
+      // Ctrl/Cmd fuerza pestaña nueva (ignora el salto a pestaña existente)
+      const forceNewTab = e.ctrlKey || e.metaKey;
       const bookmark = results[index];
-      await addToHistory(bookmark);
-      
-      chrome.tabs.create({ url });
-      window.close();
+      await openBookmark(bookmark, forceNewTab);
     });
 
     // Event listener para hover
@@ -580,15 +795,11 @@ function displayHistory() {
   const items = resultsList.querySelectorAll('.result-item');
   items.forEach((item, index) => {
     // Event listener para click
-    item.addEventListener('click', async () => {
-      const url = item.dataset.url;
-      
-      // 📊 Mover al inicio del historial (actualizar timestamp)
+    item.addEventListener('click', async (e) => {
+      // Ctrl/Cmd fuerza pestaña nueva (ignora el salto a pestaña existente)
+      const forceNewTab = e.ctrlKey || e.metaKey;
       const bookmark = clickHistory[index];
-      await addToHistory(bookmark);
-      
-      chrome.tabs.create({ url });
-      window.close();
+      await openBookmark(bookmark, forceNewTab);
     });
 
     // Event listener para hover
@@ -630,16 +841,15 @@ function handleKeyNavigation(event) {
   } else if (event.key === 'Enter') {
     event.preventDefault();
     if (searchEngine.selectedIndex >= 0 && searchEngine.selectedIndex < items.length) {
-      const url = items[searchEngine.selectedIndex].dataset.url;
-      
-      // 📊 Agregar al historial antes de abrir
-      if (currentDisplayedItems && currentDisplayedItems[searchEngine.selectedIndex]) {
-        addToHistory(currentDisplayedItems[searchEngine.selectedIndex]).then(() => {
-          chrome.tabs.create({ url });
-          window.close();
-        });
+      // Ctrl/Cmd fuerza pestaña nueva (ignora el salto a pestaña existente)
+      const forceNewTab = event.ctrlKey || event.metaKey;
+      const bookmark = currentDisplayedItems && currentDisplayedItems[searchEngine.selectedIndex];
+
+      if (bookmark) {
+        openBookmark(bookmark, forceNewTab);
       } else {
-        chrome.tabs.create({ url });
+        // Fallback defensivo: abrir por la URL del DOM
+        chrome.tabs.create({ url: items[searchEngine.selectedIndex].dataset.url });
         window.close();
       }
     }
@@ -796,7 +1006,8 @@ chrome.storage.onChanged.addListener((changes, namespace) => {
     const newSettings = changes[SETTINGS_STORAGE_KEY].newValue;
     if (newSettings) {
       historyEnabled = newSettings.historyEnabled;
-      console.log(`⚙️ Configuración actualizada: Historial ${historyEnabled ? 'habilitado' : 'deshabilitado'}`);
+      switchToExistingTab = newSettings.switchToExistingTab !== false;
+      console.log(`⚙️ Configuración actualizada: Historial ${historyEnabled ? 'habilitado' : 'deshabilitado'}, Saltar a pestaña ${switchToExistingTab ? 'ON' : 'OFF'}`);
     }
   }
 });

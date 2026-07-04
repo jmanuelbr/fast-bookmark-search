@@ -61,13 +61,6 @@ chrome.bookmarks.onMoved.addListener((id, moveInfo) => {
   updateStats();
 });
 
-// Listener para comandos de teclado (opcional, para atajos futuros)
-chrome.commands?.onCommand.addListener((command) => {
-  if (command === 'open-search') {
-    chrome.action.openPopup();
-  }
-});
-
 // Inicializar al instalar la extensión
 chrome.runtime.onInstalled.addListener(async (details) => {
   console.log('Extensión instalada/actualizada:', details.reason);

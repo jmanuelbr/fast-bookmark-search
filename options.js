@@ -12,6 +12,7 @@ const SETTINGS_STORAGE_KEY = 'extensionSettings';
 
 // Referencias DOM
 const historyEnabledToggle = document.getElementById('historyEnabled');
+const switchToExistingTabToggle = document.getElementById('switchToExistingTab');
 const clearHistoryBtn = document.getElementById('clearHistory');
 const clearMessage = document.getElementById('clearMessage');
 const historyCountEl = document.getElementById('historyCount');
@@ -30,6 +31,8 @@ async function loadSettings() {
     };
 
     historyEnabledToggle.checked = settings.historyEnabled;
+    // Por defecto ON: solo desactivado si el usuario lo puso explícitamente en false
+    switchToExistingTabToggle.checked = settings.switchToExistingTab !== false;
     updateUIState(settings.historyEnabled);
     
     console.log('✅ Configuración cargada:', settings);
@@ -46,7 +49,8 @@ async function loadSettings() {
 async function saveSettings() {
   try {
     const settings = {
-      historyEnabled: historyEnabledToggle.checked
+      historyEnabled: historyEnabledToggle.checked,
+      switchToExistingTab: switchToExistingTabToggle.checked
     };
 
     await chrome.storage.sync.set({
@@ -174,6 +178,11 @@ function showClearMessage(message, type) {
 
 // Toggle de historial
 historyEnabledToggle.addEventListener('change', () => {
+  saveSettings();
+});
+
+// Toggle de saltar a pestaña existente
+switchToExistingTabToggle.addEventListener('change', () => {
   saveSettings();
 });
 

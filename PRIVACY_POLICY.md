@@ -1,6 +1,6 @@
 # Privacy Policy for Fast Bookmark Search
 
-**Last Updated:** November 9, 2025
+**Last Updated:** July 4, 2026
 
 ## Overview
 
@@ -53,6 +53,12 @@ The extension stores data **locally on your device only**:
 - **Why:** To save your preferences and optional visit history
 - **How:** Uses Chrome's built-in storage APIs (local and sync)
 - **Data retention:** Stored on your device until you clear it or uninstall the extension
+
+### tabs
+- **Why:** To detect whether the bookmark you're opening is already open in another tab, so the extension can switch to that tab instead of opening a duplicate ("Switch to existing tab" feature)
+- **How:** When you open a bookmark, the extension reads the URLs of your open tabs in memory and compares them to the bookmark's URL. It only matches URLs; it never records, stores, or transmits your tab information
+- **Data retention:** Tab URLs are read on demand and used only for the moment of comparison — nothing is stored
+- **Control:** This behavior can be disabled in extension settings ("Tabs" section)
 
 ## Third-Party Services
 

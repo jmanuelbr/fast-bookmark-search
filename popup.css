@@ -254,6 +254,22 @@ body {
   border-radius: 2px;
 }
 
+/* Resultados fuzzy (coincidencia aproximada por subsecuencia) */
+.result-item.fuzzy-item {
+  position: relative;
+}
+
+.result-item.fuzzy-item::before {
+  content: "≈";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  color: var(--text-secondary);
+  opacity: 0.35;
+}
+
 .empty-state {
   padding: 40px 20px;
   text-align: center;

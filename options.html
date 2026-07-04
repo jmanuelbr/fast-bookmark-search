@@ -65,6 +65,39 @@
         </div>
       </section>
 
+      <!-- Sección de Pestañas -->
+      <section class="settings-section">
+        <div class="setting-item">
+          <div class="setting-info">
+            <h2>🗂️ <span data-i18n="tabsSection">Tabs</span></h2>
+            <p class="description" data-i18n="tabsDescription">
+              When opening a bookmark, if the page is already open in another tab,
+              switch to that tab instead of opening a new one.
+            </p>
+          </div>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="switchToExistingTab" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+          </svg>
+          <div>
+            <strong data-i18n="historyNote">Note:</strong>
+            <span data-i18n="tabsNoteText">
+              Hold Ctrl (Cmd on Mac) when opening a result to force a new tab.
+            </span>
+          </div>
+        </div>
+      </section>
+
       <!-- Sección de Historial -->
       <section class="settings-section">
         <div class="setting-item">
@@ -129,7 +162,7 @@
         <span id="statusText" data-i18n="settingsSavedAuto">Settings saved automatically</span>
       </div>
       <div class="version">
-        <span data-i18n="version">Version</span> 1.5.1
+        <span data-i18n="version">Version</span> 1.6.0
       </div>
     </footer>
   </div>

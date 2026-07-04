@@ -68,6 +68,18 @@
   "langKorean": { "message": "한국어", "description": "한국어" },
   "langItalian": { "message": "이탈리아어", "description": "이탈리아어" },
   "langTurkish": { "message": "터키어", "description": "터키어" },
-  "langDutch": { "message": "네덜란드어", "description": "네덜란드어" }
-}
+  "langDutch": { "message": "네덜란드어", "description": "네덜란드어" },
 
+  "tabsSection": {
+    "message": "Tabs",
+    "description": "Tabs section title"
+  },
+  "tabsDescription": {
+    "message": "When opening a bookmark, if the page is already open in another tab, switch to that tab instead of opening a new one.",
+    "description": "Switch to existing tab feature description"
+  },
+  "tabsNoteText": {
+    "message": "Hold Ctrl (Cmd on Mac) when opening a result to force a new tab.",
+    "description": "Tabs note about modifier key"
+  }
+}
