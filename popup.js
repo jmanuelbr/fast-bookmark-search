@@ -1,7 +1,7 @@
 // ============================================
 // VERSIÓN Y DEBUG
 // ============================================
-console.log('🚀 POPUP.JS CARGADO - Versión: 1.6.0 - ' + new Date().toISOString());
+console.log('🚀 POPUP.JS CARGADO - Versión: 1.7.0 - ' + new Date().toISOString());
 console.log('✅ Protecciones isDOMReady: ACTIVAS');
 
 // ============================================
@@ -25,6 +25,8 @@ class BookmarkSearchEngine {
     this.selectedIndex = -1;
     // Mapa url → posición en el historial (0 = más reciente). Alimenta el boost por recencia.
     this.recencyMap = new Map();
+    // Mapa url → { count, lastTs }. Alimenta el boost por frecuencia (frecency).
+    this.frecencyMap = new Map();
   }
 
   // Alimenta el boost por recencia a partir del historial de clics.
@@ -34,6 +36,20 @@ class BookmarkSearchEngine {
     (history || []).forEach((item, i) => {
       if (item && item.url) this.recencyMap.set(item.url, i);
     });
+  }
+
+  // Alimenta el boost por frecuencia (frecency) a partir del contador de usos.
+  // A diferencia de la recencia (posición en las últimas 15), aquí sí hay
+  // conteo acumulado por URL con marca de tiempo del último uso.
+  setFrecencyData(frecency) {
+    this.frecencyMap.clear();
+    if (!frecency) return;
+    for (const url in frecency) {
+      const entry = frecency[url];
+      if (entry && typeof entry.count === 'number') {
+        this.frecencyMap.set(url, entry);
+      }
+    }
   }
 
   // Normaliza texto para búsqueda (elimina acentos, minúsculas)
@@ -154,6 +170,19 @@ class BookmarkSearchEngine {
     if (this.recencyMap.has(bookmark.url)) {
       const rank = this.recencyMap.get(bookmark.url);
       score += Math.max(20, 260 - rank * 16);
+    }
+
+    // Boost por frecuencia de uso (frecency): premia los bookmarks abiertos
+    // muchas veces, con rendimientos decrecientes (log) y decaimiento según
+    // cuánto hace del último uso. Complementa a la recencia (que solo mira las
+    // últimas 15 URLs). Coste O(1): un lookup en el mapa + aritmética simple,
+    // sin escaneos nuevos → no toca el rendimiento del camino de búsqueda.
+    if (this.frecencyMap.has(bookmark.url)) {
+      const entry = this.frecencyMap.get(bookmark.url);
+      const freqScore = Math.min(200, Math.log2(entry.count + 1) * 40);
+      const days = (Date.now() - entry.lastTs) / (1000 * 60 * 60 * 24);
+      const decay = days < 7 ? 1 : days < 30 ? 0.6 : days < 90 ? 0.3 : 0.15;
+      score += freqScore * decay;
     }
 
     return score;
@@ -383,6 +412,14 @@ let isIndexReady = false;
 const HISTORY_LIMIT = 15;
 const HISTORY_STORAGE_KEY = 'bookmarkClickHistory';
 const SETTINGS_STORAGE_KEY = 'extensionSettings';
+
+// 📈 Sistema de Frecuencia (frecency): conteo acumulado de aperturas por URL.
+// Independiente del historial de 15 elementos: aquí guardamos un contador con
+// marca de tiempo, acotado a FRECENCY_LIMIT URLs (poda de las menos valiosas).
+const FRECENCY_STORAGE_KEY = 'bookmarkFrecency';
+const FRECENCY_LIMIT = 500;
+let frecencyData = {}; // { [url]: { count, lastTs } }
+let isFrecencyLoaded = false;
 let clickHistory = []; // Inicializado como array vacío
 let currentDisplayedItems = []; // Guardar referencia a items actuales (resultados o historial)
 let historyEnabled = true; // Por defecto habilitado
@@ -487,6 +524,62 @@ async function addToHistory(bookmark) {
   console.log(`➕ Agregado al historial: ${bookmark.title}`);
 }
 
+// 📈 Funciones de Frecuencia (frecency)
+
+// Cargar frecency desde chrome.storage y alimentar el motor de búsqueda.
+async function loadFrecency() {
+  try {
+    const result = await chrome.storage.local.get([FRECENCY_STORAGE_KEY]);
+    frecencyData = result[FRECENCY_STORAGE_KEY] || {};
+    isFrecencyLoaded = true;
+    searchEngine.setFrecencyData(frecencyData);
+    console.log(`📈 Frecency cargada: ${Object.keys(frecencyData).length} URLs`);
+  } catch (error) {
+    console.error('Error cargando frecency:', error);
+    frecencyData = {};
+    isFrecencyLoaded = true;
+  }
+}
+
+// Registrar una apertura: incrementa el contador de la URL y actualiza lastTs.
+// Respeta la misma privacidad que el historial (solo cuenta si está habilitado).
+// Poda las entradas menos valiosas si se supera FRECENCY_LIMIT. Todo esto ocurre
+// al abrir un bookmark (fuera del camino de búsqueda), nunca por pulsación.
+async function recordFrecency(url) {
+  if (!historyEnabled) return; // misma política de privacidad que el historial
+  if (!isFrecencyLoaded || !url) return;
+
+  const now = Date.now();
+  const entry = frecencyData[url] || { count: 0, lastTs: 0 };
+  entry.count += 1;
+  entry.lastTs = now;
+  frecencyData[url] = entry;
+
+  // Poda: si superamos el límite, quitar las entradas menos valiosas
+  // (menor conteo y, a igualdad, más antiguas).
+  const urls = Object.keys(frecencyData);
+  if (urls.length > FRECENCY_LIMIT) {
+    urls.sort((a, b) => {
+      const ea = frecencyData[a];
+      const eb = frecencyData[b];
+      if (ea.count !== eb.count) return ea.count - eb.count;
+      return ea.lastTs - eb.lastTs;
+    });
+    const toRemove = urls.length - FRECENCY_LIMIT;
+    for (let i = 0; i < toRemove; i++) {
+      delete frecencyData[urls[i]];
+    }
+  }
+
+  searchEngine.setFrecencyData(frecencyData);
+
+  try {
+    await chrome.storage.local.set({ [FRECENCY_STORAGE_KEY]: frecencyData });
+  } catch (error) {
+    console.error('❌ Error guardando frecency:', error);
+  }
+}
+
 // ============================================
 // Feature A: apertura inteligente (saltar a pestaña existente)
 // ============================================
@@ -531,6 +624,8 @@ async function findExistingTab(url) {
 async function openBookmark(bookmark, forceNewTab = false) {
   // 📊 Registrar en historial antes de abrir (sigue contando como "uso")
   await addToHistory(bookmark);
+  // 📈 Registrar la apertura para el ranking por frecuencia (frecency)
+  await recordFrecency(bookmark.url);
 
   const url = bookmark.url;
 
@@ -830,14 +925,31 @@ function handleKeyNavigation(event) {
   const items = document.querySelectorAll('.result-item');
   if (items.length === 0) return;
 
-  if (event.key === 'ArrowDown') {
+  const ctrl = event.ctrlKey;
+  const letter = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+
+  // Bajar: ↓, Ctrl+N, Ctrl+J (bindings estilo Emacs/Vim, además de las flechas)
+  const isDown = event.key === 'ArrowDown' || (ctrl && (letter === 'n' || letter === 'j'));
+  // Subir: ↑, Ctrl+K, Ctrl+P
+  const isUp = event.key === 'ArrowUp' || (ctrl && (letter === 'k' || letter === 'p'));
+
+  if (isDown) {
     event.preventDefault();
     searchEngine.selectedIndex = Math.min(searchEngine.selectedIndex + 1, items.length - 1);
     updateSelection(items);
-  } else if (event.key === 'ArrowUp') {
+  } else if (isUp) {
     event.preventDefault();
     searchEngine.selectedIndex = Math.max(searchEngine.selectedIndex - 1, 0);
     updateSelection(items);
+  } else if ((event.ctrlKey || event.metaKey) && letter === 'c') {
+    // Copiar la URL del resultado seleccionado con Ctrl/Cmd+C.
+    // Si hay texto seleccionado en el input, respetamos el copiado normal del navegador.
+    const input = document.getElementById('searchInput');
+    const hasTextSelection = input && input.selectionStart !== input.selectionEnd;
+    if (!hasTextSelection) {
+      event.preventDefault();
+      copySelectedUrl();
+    }
   } else if (event.key === 'Enter') {
     event.preventDefault();
     if (searchEngine.selectedIndex >= 0 && searchEngine.selectedIndex < items.length) {
@@ -865,6 +977,32 @@ function updateSelection(items) {
       item.classList.remove('selected');
     }
   });
+}
+
+// 📋 Copiar al portapapeles la URL del resultado actualmente seleccionado.
+async function copySelectedUrl() {
+  const idx = searchEngine.selectedIndex;
+  if (idx < 0) return;
+
+  const item = currentDisplayedItems && currentDisplayedItems[idx];
+  if (!item || !item.url) return;
+
+  try {
+    await navigator.clipboard.writeText(item.url);
+    flashCopied(idx);
+    console.log(`📋 URL copiada: ${item.url}`);
+  } catch (error) {
+    console.error('❌ Error copiando URL al portapapeles:', error);
+  }
+}
+
+// Feedback visual breve (marca ✓, sin texto → neutral respecto al idioma).
+function flashCopied(index) {
+  const items = document.querySelectorAll('.result-item');
+  const el = items[index];
+  if (!el) return;
+  el.classList.add('copied');
+  setTimeout(() => el.classList.remove('copied'), 900);
 }
 
 function showError(message) {
@@ -934,7 +1072,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   await Promise.all([
     loadSettings(),
     loadBookmarks(),
-    loadHistory()
+    loadHistory(),
+    loadFrecency()
   ]);
   
   // Mostrar historial si está habilitado, existe y no hay búsqueda

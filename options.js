@@ -4,6 +4,7 @@
 
 const HISTORY_STORAGE_KEY = 'bookmarkClickHistory';
 const SETTINGS_STORAGE_KEY = 'extensionSettings';
+const FRECENCY_STORAGE_KEY = 'bookmarkFrecency';
 
 // ============================================
 // I18N - Internacionalización Dinámica
@@ -126,8 +127,8 @@ async function clearHistory() {
     clearHistoryBtn.disabled = true;
     clearHistoryBtn.innerHTML = `⏳ <span data-i18n="clearing">${dynamicI18n.getMessage('clearing')}</span>`;
 
-    // Limpiar historial
-    await chrome.storage.local.remove(HISTORY_STORAGE_KEY);
+    // Limpiar historial y datos de frecuencia (ambos son datos de uso)
+    await chrome.storage.local.remove([HISTORY_STORAGE_KEY, FRECENCY_STORAGE_KEY]);
 
     // Actualizar estadísticas
     historyCountEl.textContent = '0';

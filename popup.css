@@ -270,6 +270,27 @@ body {
   opacity: 0.35;
 }
 
+/* Feedback al copiar la URL de un resultado (Ctrl/Cmd+C) */
+.result-item.copied {
+  position: relative;
+}
+
+.result-item.copied::after {
+  content: "✓";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-color);
+  background: var(--background);
+  padding: 2px 8px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  z-index: 1;
+}
+
 .empty-state {
   padding: 40px 20px;
   text-align: center;

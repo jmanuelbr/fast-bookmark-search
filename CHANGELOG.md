@@ -1,5 +1,41 @@
 # 📝 Changelog - Fast Bookmark Search
 
+## [1.7.0] - 2026-07-26
+
+### ✨ Nuevas Funcionalidades (Tier 1)
+
+Cuatro mejoras de alto valor y **coste cero (o despreciable) en el camino de búsqueda por pulsación**, diseñadas para respetar la restricción rectora de rendimiento.
+
+#### ⌨️ Atajo de teclado global para abrir el popup
+- Nuevo bloque `commands` en el manifest con `_execute_action` (atajo por defecto `Alt+Shift+B`)
+- Remapeable por el usuario en `chrome://extensions/shortcuts`
+- Coste de rendimiento: **cero** (nuevo punto de entrada; el código de búsqueda no cambia)
+
+#### 📈 Ranking por frecuencia de uso (frecency)
+- Antes solo había boost por **recencia** (posición en las últimas 15 URLs distintas). Ahora se añade un boost por **frecuencia**: contador acumulado de aperturas por URL con marca de tiempo del último uso
+- Rendimientos decrecientes (log) y decaimiento temporal: los bookmarks muy usados suben, pero pierden peso si dejan de abrirse
+- Almacén independiente `bookmarkFrecency` en `chrome.storage.local`, acotado a 500 URLs (poda de las menos valiosas)
+- Respeta la misma privacidad que el historial: solo cuenta si el historial está habilitado; se borra al limpiar el historial
+- Coste de rendimiento: **O(1) por candidato** (un lookup en `Map` + aritmética simple; sin escaneos nuevos). Ver ADR-0003
+
+#### 🧭 Navegación con teclas estilo Emacs/Vim
+- Además de las flechas: `Ctrl+N`/`Ctrl+J` bajan, `Ctrl+K`/`Ctrl+P` suben
+- Coste de rendimiento: **cero** (solo manejo de `keydown`)
+
+#### 📋 Copiar la URL de un resultado (`Ctrl/Cmd+C`)
+- Copia al portapapeles la URL del resultado seleccionado; feedback visual con una marca ✓ (neutral respecto al idioma, sin nuevas claves i18n)
+- Si hay texto seleccionado en el input, se respeta el copiado normal del navegador
+- Coste de rendimiento: **cero** (acción por evento, fuera del camino de búsqueda)
+
+#### 🛠️ Cambios técnicos
+- `manifest.json`: nuevo bloque `commands`; versión → 1.7.0
+- `popup.js`: `BookmarkSearchEngine` con `frecencyMap` + `setFrecencyData()`; boost por frecuencia en `calculateScore()`; `loadFrecency()` / `recordFrecency()` (con poda); teclas de navegación Emacs/Vim y `copySelectedUrl()` / `flashCopied()` en el manejo de teclado
+- `popup.css`: estilo `.result-item.copied::after` (marca ✓)
+- `options.js`: "Limpiar historial" ahora borra también `bookmarkFrecency`
+- Nuevo documento: `docs/adr/0003-frecency-ranking.md`
+
+---
+
 ## [1.6.0] - 2026-07-04
 
 ### ✨ Nuevas Funcionalidades
